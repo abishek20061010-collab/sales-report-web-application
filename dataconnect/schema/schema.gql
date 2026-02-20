@@ -1,0 +1,34 @@
+type User @table {
+  username: String!
+  email: String
+  createdAt: Timestamp!
+}
+
+type Product @table {
+  user: User!
+  name: String!
+  pricePerUnit: Float!
+  description: String
+  createdAt: Timestamp!
+}
+
+type Customer @table {
+  user: User!
+  name: String!
+  email: String
+  phone: String
+  createdAt: Timestamp!
+}
+
+type Sale @table {
+  user: User!
+  product: Product!
+  customer: Customer
+  saleDate: Date!
+  quantity: Int!
+  pricePerUnitAtSale: Float!
+  paymentMethod: String!
+  totalAmount: Float!
+  notes: String
+  createdAt: Timestamp!
+}

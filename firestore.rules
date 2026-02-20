@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Sales collection - allow read/write for now (no auth)
+    // For production, add authentication and restrict access
+    match /sales/{saleId} {
+      allow read, write: if true;
+    }
+  }
+}
